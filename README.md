@@ -6,6 +6,8 @@ It has no public IP, is reachable only through Identity-Aware Proxy, and is spli
 into two Terraform stacks so the expensive compute can be torn down at any time
 without touching the data, the encryption keys or the backups.
 
+**Topics:** terraform, google-cloud, iap, os-login, cloud-kms, cloud-nat, shielded-vm, zero-trust, infrastructure-as-code
+
 ## Architecture
 
 ```mermaid
@@ -180,3 +182,7 @@ and the small state bucket. Set a billing budget before the first apply.
 Terraform on Google Cloud, zero-trust access with IAP and OS Login, least-privilege
 IAM, network egress control with Cloud NAT, Cloud KMS key management, Secret
 Manager, remote state management, backup policy and cost control for GPU workloads.
+
+## Author
+
+Brian R. Gibson, cybersecurity engineer and U.S. Marine Corps veteran. [LinkedIn](https://linkedin.com/in/brian-gibson-317ba286)
