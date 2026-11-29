@@ -13,11 +13,12 @@ without touching the data, the encryption keys or the backups.
 ```mermaid
 flowchart LR
     you["Engineer laptop<br/>gcloud + IAP tunnel"]
+    internet(("Internet<br/>packages, models"))
 
     subgraph gcp["Google Cloud project"]
         iap["Identity-Aware Proxy<br/>35.235.240.0/20"]
 
-        subgraph vpc["VPC network"]
+        subgraph vpc["Dedicated VPC network, flow logs on"]
             fw{{"Firewall<br/>tcp/22 from IAP range only"}}
             vm["Studio VM<br/>g2-standard-4 + 1x L4 GPU<br/>Shielded VM, OS Login<br/>no public IP"]
             nat["Cloud Router + Cloud NAT<br/>outbound only"]
@@ -26,23 +27,26 @@ flowchart LR
         sa["Service account<br/>log + metric writer only"]
 
         subgraph persistent["Persistent stack (separate state)"]
-            disk[("Data disk<br/>models + outputs")]
-            snap["Weekly snapshot policy<br/>28-day retention"]
+            secret["Secret Manager<br/>container only"]
             kms["Cloud KMS key<br/>90-day rotation"]
-            secret["Secret Manager<br/>secret container"]
+            snap["Weekly snapshots<br/>28-day retention"]
+            disk[("Data disk<br/>models + outputs")]
         end
 
         state[("GCS bucket<br/>Terraform state, versioned")]
     end
 
-    internet(("Internet<br/>packages, models"))
-
     you -->|"SSH and port 8188<br/>over IAP"| iap --> fw --> vm
     vm --> nat --> internet
-    vm -. runs as .-> sa
-    vm --- disk
-    snap --> disk
+    vm -.->|"runs as"| sa
+    vm ==> disk
+    snap -->|"backs up"| disk
+    kms -.->|"encrypts"| snap
+    secret ~~~ kms
+    persistent ~~~ state
 ```
+
+The bold arrow is the VM mounting the persistent data disk. Dotted arrows are identity and encryption relationships.
 
 ## Design decisions
 
