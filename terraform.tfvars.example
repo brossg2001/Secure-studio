@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+project_id     = "your-project-id"
+data_disk_name = "your-existing-data-disk"
+golden_image   = "your-golden-image"
+# region = "us-central1"
+# zone   = "us-central1-a"
+
+# Optional: encrypt the boot disk with your own KMS key. Get the value with
+#   cd persistent && terraform output -raw disk_key_id
+# boot_disk_kms_key = "projects/your-project-id/locations/us-central1/keyRings/your-ring/cryptoKeys/your-key"
+
+# Optional: only change if you tunnel from a jump box and browse from another machine.
+# tunnel_bind_address = "0.0.0.0"

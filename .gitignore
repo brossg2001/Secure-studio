@@ -1,0 +1,45 @@
+# --- Terraform: local working files and state (state can contain secrets) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+# Saved plans can contain secret values
+*.tfplan
+tfplan
+# Local overrides and CLI config
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# --- Variable files hold real values; only the example is committed ---
+# (.terraform.lock.hcl is NOT ignored on purpose: commit it to pin provider versions)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Editor and OS files ---
+.DS_Store
+.idea/
+.vscode/
